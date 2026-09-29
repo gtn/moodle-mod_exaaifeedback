@@ -22,12 +22,12 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version = 2026061600;
+$plugin->version = 2026092900;
 $plugin->requires = 2024100701; // moodle 4.5
 $plugin->component = 'mod_exaaifeedback';
 $plugin->release = '5.1';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = [
-    'block_exaaichat' => 2026022000,
+    'block_exaaichat' => 2026092900,
     'local_table_sql' => 2026011200,
 ];

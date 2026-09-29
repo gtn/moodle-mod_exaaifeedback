@@ -137,9 +137,17 @@ class feedback {
             $ai_config->sourceoftruth = '';
 
             $completion = completion_base::create_from_config($ai_config, $message, '', [], '');
+            // The block's output token limit is tuned for short chat answers; with reasoning models it also covers the reasoning
+            // tokens, so a low limit forces short, generic feedback.
+            $completion->set_max_output_tokens(8000);
+            // The feedback must be based only on the prompt and the participant's answers, not on data fetched by tools.
+            $completion->set_tool_calling_enabled(false);
             $result = $completion->create_completion();
             if ($result['error'] ?? '') {
                 throw new \moodle_exception($result['error']);
+            }
+            if (($result['finish_reason'] ?? '') === 'length') {
+                throw new \moodle_exception('AI Response was cut off (maximum length reached).');
             }
 
             $ai_response = $result['message'] ?? '';
