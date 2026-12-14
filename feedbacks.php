@@ -85,7 +85,7 @@ $table = new class($instance->feedbackid, $cm->id, $instance->id) extends \local
         if ($row->anonymous_response == 1) {
             return get_string('anonymous', 'feedback');
         }
-        return $row->fullname;
+        return $this->s($row->fullname);
     }
 };
 
